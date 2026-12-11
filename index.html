@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tamarind Table | Café and kitchen</title>
+  <meta name="description" content="Tamarind Table is a neighbourhood café and kitchen. See the menu and book a table.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600&family=Young+Serif&display=swap">
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="header">
+    <nav class="wrap nav" aria-label="Main">
+      <a class="logo" href="#home">Tamarind Table</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links">Menu</button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#menu">Food</a></li>
+        <li><a href="#about">Our kitchen</a></li>
+        <li><a href="#visit">Hours</a></li>
+        <li><a class="btn" href="#book">Book a table</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>Slow lunches, sharp flavours.</h1>
+          <p>Home-style Indian plates, fresh bakes and strong filter coffee, cooked to order.</p>
+          <div class="actions">
+            <a class="btn btn-gold" href="#book">Book a table</a>
+            <a class="btn btn-line" href="#menu">See the food</a>
+          </div>
+          <p class="status" id="status" role="status">Open 12 pm to 11 pm, closed Tuesdays</p>
+        </div>
+        <div class="thali" aria-hidden="true">
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="menu" aria-labelledby="menu-title">
+      <h2 id="menu-title">On the menu</h2>
+      <div class="filters" role="group" aria-label="Filter dishes">
+        <button type="button" data-filter="all" aria-pressed="true">Everything</button>
+        <button type="button" data-filter="plates" aria-pressed="false">Plates</button>
+        <button type="button" data-filter="bakes" aria-pressed="false">Bakes</button>
+        <button type="button" data-filter="drinks" aria-pressed="false">Drinks</button>
+        <label class="veg"><input type="checkbox" id="veg-only"> Vegetarian only</label>
+      </div>
+      <p class="sr-only" id="count" aria-live="polite"></p>
+
+      <ul class="dishes">
+        <li data-category="plates" data-veg="true"><h3>Tamarind paneer bowl</h3><b>₹320</b><p>Charred paneer, curry leaf rice, sweet-sour glaze. Vegetarian.</p></li>
+        <li data-category="plates" data-veg="false"><h3>Pepper chicken and appam</h3><b>₹380</b><p>Black pepper masala with two lacy appams.</p></li>
+        <li data-category="plates" data-veg="true"><h3>Dal and jeera rice</h3><b>₹260</b><p>Slow-cooked yellow dal, ghee tadka, pickle. Vegetarian.</p></li>
+        <li data-category="bakes" data-veg="true"><h3>Cardamom bun</h3><b>₹140</b><p>Baked each morning, brushed with butter. Vegetarian.</p></li>
+        <li data-category="bakes" data-veg="false"><h3>Jaggery banana cake</h3><b>₹180</b><p>Dense, dark and moist. Contains egg.</p></li>
+        <li data-category="drinks" data-veg="true"><h3>Filter coffee</h3><b>₹120</b><p>Strong decoction, frothed milk. Vegetarian.</p></li>
+        <li data-category="drinks" data-veg="true"><h3>Kokum cooler</h3><b>₹150</b><p>Kokum, mint, roasted cumin, soda. Vegetarian.</p></li>
+      </ul>
+      <p class="empty" id="empty" hidden>No vegetarian dishes here. Try another group.</p>
+      <p class="note">Tell your server about any allergies before ordering.</p>
+    </section>
+
+    <section class="about" id="about" aria-labelledby="about-title">
+      <div class="wrap section two">
+        <h2 id="about-title">A small kitchen that cooks like home</h2>
+        <div>
+          <p>We keep the menu short so everything on it gets proper attention. Masalas are ground in-house and the dough is proved overnight.</p>
+          <p>Come for a quick coffee or stay for a long lunch. Nobody will rush you.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap two" id="book" aria-labelledby="book-title">
+      <div id="visit">
+        <h2 id="book-title">Book a table</h2>
+        <p>For groups of up to 8, up to 60 days ahead.</p>
+        <dl>
+          <dt>Wednesday to Monday</dt><dd>12 pm to 11 pm, last booking 9:30 pm</dd>
+          <dt>Tuesday</dt><dd>Closed</dd>
+        </dl>
+      </div>
+
+      <form id="booking" class="form">
+        <div class="field full">
+          <label for="name">Name</label>
+          <input id="name" name="name" autocomplete="name" maxlength="50" required aria-describedby="name-error">
+          <small id="name-error"></small>
+        </div>
+        <div class="field full">
+          <label for="phone">Mobile number</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="16" required aria-describedby="phone-error">
+          <small id="phone-error"></small>
+        </div>
+        <div class="field">
+          <label for="date">Date</label>
+          <input id="date" name="date" type="date" required aria-describedby="date-error">
+          <small id="date-error"></small>
+        </div>
+        <div class="field">
+          <label for="time">Time</label>
+          <select id="time" name="time" required aria-describedby="time-error"></select>
+          <small id="time-error"></small>
+        </div>
+        <div class="field full">
+          <label for="guests">Guests</label>
+          <input id="guests" name="guests" type="number" min="1" max="8" value="2" required aria-describedby="guests-error">
+          <small id="guests-error"></small>
+        </div>
+        <button class="btn full" type="submit">Check booking details</button>
+        <p class="success full" id="success" role="status" hidden></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <p>© <span id="year">2026</span> Tamarind Table</p>
+      <a href="#home">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
